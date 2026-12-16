@@ -11,6 +11,20 @@ from core import VERSION
 ROOT = Path(__file__).parent
 OUT, REL = ROOT / "build/out", ROOT / "release"
 BUNDLED = ["pywebview", "pythonnet", "clr_loader", "bottle", "proxy_tools", "typing_extensions", "cffi", "pycparser", "pyinstaller"]
+# Krótka instrukcja zamiast README z GitHuba: licencja gry nie pozwala reklamować wpłat w samym programie.
+README = f"""RimDeck {VERSION}, an unofficial mod manager for RimWorld
+
+EN: Start Steam, then run RimDeck.exe. Keep this folder in a place you can write to, for example Documents.
+    To uninstall, delete the folder. Settings, sets and backups are in the "data" subfolder.
+
+PL: Włącz Steama, a potem RimDeck.exe. Trzymaj ten folder w miejscu, w którym możesz zapisywać, np. w Dokumentach.
+    Aby odinstalować, usuń folder. Ustawienia, zestawy i kopie są w podfolderze "data".
+
+Help and source code: https://github.com/Stolec69/RimDeck
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc.
+All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.
+""".replace("\n", "\r\n")
 
 
 def version_file():
@@ -51,8 +65,7 @@ def main():
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--noupx", "--name", "RimDeck",
                     "--icon", str(ROOT / "icon.ico"), "--add-data", f"{ROOT / 'ui'};ui", "--exclude-module", "PIL", "--version-file", str(version_file()),
                     "--distpath", str(OUT), "--workpath", str(ROOT / "build/work"), "--specpath", str(ROOT / "build"), str(ROOT / "app.py")], check=True)
-    files = {"RimDeck.exe": (OUT / "RimDeck.exe").read_bytes(), "LICENSE.txt": (ROOT / "LICENSE").read_bytes(), "README.md": (ROOT / "README.md").read_bytes(),
-             "README.pl.md": (ROOT / "README.pl.md").read_bytes(), "THIRD-PARTY-NOTICES.txt": notices().encode()}
+    files = {"RimDeck.exe": (OUT / "RimDeck.exe").read_bytes(), "LICENSE.txt": (ROOT / "LICENSE").read_bytes(), "README.txt": README.encode(), "THIRD-PARTY-NOTICES.txt": notices().encode()}
     check_private(files)
     REL.mkdir(exist_ok=True)
     pack = REL / f"RimDeck-{VERSION}.zip"

@@ -12,7 +12,7 @@ import winreg
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-VERSION = "0.9.0"
+VERSION = "0.9.1"
 APPID = "294100"
 HOME = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).parent
 DATA = HOME / "dane" if (HOME / "dane").is_dir() else HOME / "data"  # "dane" zostaje u tych, którzy już tego folderu używają

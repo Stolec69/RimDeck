@@ -1,30 +1,42 @@
-# RimDeck
+<p align="center"><img src="docs/banner.jpg" alt="RimDeck: the modern, free mod manager for RimWorld on Windows"></p>
 
-[Polski opis](README.pl.md)
+<p align="center">
+  <a href="https://github.com/Stolec69/RimDeck/releases"><img src="https://img.shields.io/github/v/release/Stolec69/RimDeck?include_prereleases&label=download&color=e6b873&style=for-the-badge" alt="Download"></a>
+  <a href="https://github.com/Stolec69/RimDeck/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/Stolec69/RimDeck/build.yml?label=tests&style=for-the-badge" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-5d4d38?style=for-the-badge" alt="GPL-3.0 license"></a>
+  <a href="https://ko-fi.com/stolec"><img src="https://img.shields.io/badge/ko--fi-support-c9774b?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi"></a>
+</p>
 
-A modern, free mod manager for RimWorld on Windows. It downloads mods straight from the Steam Workshop and tells you what works with your game version before you press Play.
+<p align="center"><b><a href="https://github.com/Stolec69/RimDeck/releases">Download for Windows</a></b> · <a href="README.pl.md">Polski opis</a> · <a href="../../issues/new/choose">Report a problem</a></p>
 
-![RimDeck](docs/screenshot.jpg)
+RimDeck downloads mods straight from the Steam Workshop, tells you what works with your game version, and fixes the usual problems before you press Play.
 
-> Beta. RimDeck backs up your mod list before every change, but please keep a copy of important saves.
+![Fixing missing mods and browsing the Workshop in RimDeck](docs/demo.gif)
 
-## Features
+> **Beta.** RimDeck backs up your mod list before every change, but please keep a copy of important saves.
 
-- **Workshop inside the app:** search, collections, pasted links, required mods added automatically.
-- **Clear compatibility:** every mod is marked compatible, uncertain, incompatible or replaced by a newer version.
-- **Check:** missing requirements, conflicts, wrong load order and duplicates, most with a one-click fix.
-- **Sorting** by the mods' own rules and the community rules database.
-- **Sets and backups:** switch mod lists, load the list from a saved game, share it with a friend.
-- **Culprit finder:** enables half of your mods at a time until it finds the one that breaks the game.
-- English and Polish interface.
+## What it does
+
+| | |
+| --- | --- |
+| **Workshop inside the app** | Search, browse collections or paste a link. Required mods are added for you. |
+| **Clear compatibility** | Every mod is marked compatible, uncertain, incompatible or replaced by a newer version. |
+| **One-click fixes** | Finds missing requirements, conflicts, duplicates and wrong load order, and fixes most of them. |
+| **Smart sorting** | Uses the mods' own rules and the community rules database. |
+| **Sets and saved games** | Switch between mod lists, or load the list straight from a saved game. Share it with a friend. |
+| **Culprit finder** | Enables half of your mods at a time until it finds the one that breaks the game. |
+
+| Home | Workshop | Check |
+| --- | --- | --- |
+| ![Home](docs/home.jpg) | ![Workshop](docs/workshop.jpg) | ![Check](docs/check.jpg) |
 
 ## Install
 
-1. Download `RimDeck-<version>.zip` from [Releases](../../releases).
+1. Download `RimDeck-<version>.zip` from [Releases](https://github.com/Stolec69/RimDeck/releases).
 2. Extract the folder anywhere you can write to, for example your Documents.
 3. Start Steam, then run `RimDeck.exe`.
 
-You need Windows 10 or 11 and the Steam version of RimWorld. Windows may show a SmartScreen warning because the program is not signed with a paid certificate. The full source is here, and each release has a SHA-256 checksum.
+You need Windows 10 or 11 and the Steam version of RimWorld. Windows may show a SmartScreen warning because the program is not signed with a paid certificate. The full source is here, GitHub builds each release from it, and every release has a SHA-256 checksum.
 
 To uninstall, delete the folder. Your settings, sets and backups are in its `data` subfolder.
 
@@ -32,6 +44,12 @@ To uninstall, delete the folder. Your settings, sets and backups are in its `dat
 
 No Steam password, no telemetry, no ads. Details and how to report a problem: [SECURITY.md](SECURITY.md).
 Mods themselves are programs, so install only those you trust.
+
+## Help the project
+
+- Star the repository, so other players can find it.
+- [Report a problem or suggest an idea](../../issues/new/choose).
+- RimDeck is free and every feature stays free. If you want to say thanks, you can [leave a tip on Ko-fi](https://ko-fi.com/stolec).
 
 ## Build it yourself
 

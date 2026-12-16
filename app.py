@@ -20,7 +20,7 @@ from steam_worker import Steam, worker_main
 from workshop import Workshop
 
 UI = core.UI
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".ico": "image/x-icon"}
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon"}
 
 
 class Api:
@@ -89,7 +89,7 @@ class Api:
                 seen_dep.add((a, d["id"]))
                 have = next((installed[x] for x in options if x in installed), None)
                 if have:
-                    add("error", "dep", a, T("{name} wymaga: {dep}. Masz go, ale jest wyłączony.", name=m["name"], dep=d["name"]), {"type": "activate", "id": have})
+                    add("error", "dep", a, T("{name} wymaga: {dep}. Masz go, ale jest wyłączony.", name=m["name"], dep=d["name"]), {"type": "activate", "id": have, "name": d["name"]})
                 else:
                     wid = ws.find_by_pid(d["id"]) or d["wid"]
                     add("error", "dep", a, T("{name} wymaga: {dep}. Nie masz go.", name=m["name"], dep=d["name"]),
