@@ -1,0 +1,10 @@
+name: Idea
+description: Suggest a feature or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would make RimDeck better for you?
+    validations:
+      required: true

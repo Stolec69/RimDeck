@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in RimDeck does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead? Polish is fine too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: RimDeck and RimWorld version
+      placeholder: RimDeck 0.9.1, RimWorld 1.7
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Paste the end of data\rimdeck.log, if there is anything in it. Check it for private details, such as your Windows user name, first.
+      render: text
