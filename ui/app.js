@@ -8,7 +8,7 @@ function t(s, ...v) {
   return (DICT[key] ?? key).replace(/\{(\d)\}/g, (_, i) => v[i]);
 }
 const CORE = "ludeon.rimworld";
-const ART = "https://shared.steamstatic.com/store_item_assets/steam/apps/294100/library_hero.jpg";
+const ART = "hero.jpg";
 const $ = (s) => document.querySelector(s);
 const S = { mods: [], by: {}, active: [], saved: [], undo: [], issues: [], swap: [], view: "start", sel: new Set(), last: null, ver: "", q: "", filter: "all", offSort: "name",
   pending: new Set(), set: {}, updates: {}, sizes: {}, saves: null, hunt: null, checked: false,
@@ -137,7 +137,7 @@ function undo() {
   changed();
 }
 const play = act(async () => {
-  const errs = S.issues.filter((i) => i.sev === "error").length;
+  const errs = errors();
   if (!S.hunt) {
     if (errs && !(await ask(t("Uruchomić mimo problemów?"), h("p", {}, t`Kontrola znalazła ${plural(errs, "problem", t("problemy"), t("problemów"))}. Gra może się nie włączyć albo działać źle.`), t("Graj mimo to")))) return;
     if (!same(S.active, S.saved)) await save(true);
@@ -162,10 +162,21 @@ async function reload(keep) {
   await changed();
 }
 function dbLine(d) { $("#db").textContent = d.dbState === "ready" ? t("Baza z ") + date(d.dbTime) : d.db; }
-const errors = () => S.issues.filter((i) => i.sev === "error").length;
+// Ten sam brak zgłaszany przez wiele modów to jeden problem do naprawienia.
+function problems() {
+  const out = [], seen = {};
+  for (const i of S.issues) {
+    const key = i.kind === "dep" && i.fix && i.fix.type + (i.fix.wid || i.fix.id);
+    if (key && seen[key]) seen[key].push(i);
+    else out.push(key ? (seen[key] = [i]) : [i]);
+  }
+  return out.map((all) => all.length < 2 ? all[0] : { ...all[0], more: all.map((x) => S.by[x.id]?.name || x.id),
+    text: all[0].fix.type === "activate" ? t`${all[0].fix.name} jest wyłączony, a wymaga go ${mody(all.length)}.` : t`Brakuje: ${all[0].fix.name}. Wymaga tego ${mody(all.length)}.` });
+}
+const errors = () => problems().filter((i) => i.sev === "error").length;
 
 function bars() {
-  const errs = errors(), warns = S.issues.length - errs, dirty = !same(S.active, S.saved);
+  const errs = errors(), warns = problems().length - errs, dirty = !same(S.active, S.saved);
   $("#nav").replaceChildren(...NAV.map(([v, label]) => h("button" + (S.view === v ? ".on" : ""), { onclick: () => go(v) }, icon(v), label,
     v === "mods" ? h("i", {}, String(S.active.length || "")) : null, v === "issues" && S.issues.length ? h("i" + (errs ? ".alert" : ""), {}, String(errs || warns)) : null)));
   const l = $("#lost");
@@ -680,11 +691,12 @@ async function fixAll() {
   else toast(t("Naprawiono to, co dało się naprawić automatycznie."));
 }
 function viewIssues() {
+  const todo = problems();
   const names = { core: t("Gra"), missing: t("Brakujące mody"), dep: t("Brakujące wymagania"), conflict: t("Konflikty"), version: t("Zgodność z wersją gry"), order: t("Kolejność"), dup: t("Podwójne mody"), broken: t("Uszkodzone") };
-  const auto = S.issues.some((i) => i.fix && ["install", "activate", "sort"].includes(i.fix.type));
+  const auto = todo.some((i) => i.fix && ["install", "activate", "sort"].includes(i.fix.type));
   return [h("div.bar", {}, h("h1", {}, t("Kontrola")), auto ? h("button.go", { onclick: act(fixAll) }, t("Napraw automatycznie")) : null),
-    S.issues.length ? h("div.stack", {}, Object.entries(names).flatMap(([k, label]) => {
-      const l = S.issues.filter((i) => i.kind === k);
+    todo.length ? h("div.stack", {}, Object.entries(names).flatMap(([k, label]) => {
+      const l = todo.filter((i) => i.kind === k);
       return l.length ? [h("h2.group", {}, `${label} (${l.length})`, k === "missing" ? h("button.quiet", { onclick: () => setActive(S.active.filter((id) => S.by[id]), t("Usunięto z listy brakujące mody.")) }, t("Usuń wszystkie z listy")) : null), ...l.map((i) => h("div.item." + i.sev, {}, h("i.dot"),
         h("div", {}, i.text, i.more ? h("details", {}, h("summary", {}, t("Pokaż szczegóły")), h("pre", {}, i.more.join("\n"))) : null),
         i.fix?.compat ? badge(i.fix.compat) : null, fixBtn(i)))] : [];

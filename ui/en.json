@@ -353,5 +353,7 @@
 "Steam nie odpowiada. Uruchom Steama i zaloguj się.": "Steam is not responding. Start Steam and sign in.",
 "Ta wersja biblioteki Steama nie obsługuje Warsztatu.": "This version of the Steam library does not support the Workshop.",
 "Nie znalazłem biblioteki Steama w folderze gry.": "The Steam library was not found in the game folder.",
-"Połączenie ze Steamem zostało przerwane.": "The connection to Steam was lost."
+"Połączenie ze Steamem zostało przerwane.": "The connection to Steam was lost.",
+"{0} jest wyłączony, a wymaga go {1}.": "{0} is disabled, but {1} need it.",
+"Brakuje: {0}. Wymaga tego {1}.": "Missing: {0}. Needed by {1}."
 }
