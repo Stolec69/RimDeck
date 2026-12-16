@@ -1,0 +1,13 @@
+# Prywatne dane i pliki robocze: nigdy nie trafiają do repozytorium
+dane/
+data/
+dist/
+build/
+release/
+wydanie/
+.venv/
+__pycache__/
+*.log
+*.spec
+steam_api*.dll
+ModsConfig*.xml
